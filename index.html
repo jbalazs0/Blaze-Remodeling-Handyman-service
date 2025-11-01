@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blaze Remodeling & Handyman</title>
+  <meta name="description" content="Remodeling & Handyman service — Sarasota • Bradenton • Venice" />
+  <link rel="stylesheet" href="styles.css?v=paintupdate2" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">Blaze Remodeling & Handyman</h1>
+    <div class="areas">Sarasota • Bradenton • Venice</div>
+    <div class="contact">Call: (347) 277-7051 · Email: jbalazs0@gmail.com</div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="overlay">
+        <div class="tabs" role="tablist" aria-label="Service categories">
+          <button class="tab" data-theme="kitchen" aria-selected="true">Kitchen</button>
+          <button class="tab" data-theme="bathroom">Bathroom</button>
+          <button class="tab" data-theme="flooring">Flooring</button>
+          <button class="tab" data-theme="painting">Painting</button>
+          <button class="tab" data-theme="handyman">Handyman</button>
+        </div>
+        <p class="tagline">Professional Remodeling & Handyman Services</p>
+      </div>
+    </section>
+
+    <section class="gallerywrap">
+      <div id="gallery" class="gallery" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Blaze Remodeling & Handyman. All rights reserved.
+  </footer>
+
+  <script>
+    (function(){
+      const hero = document.getElementById('hero');
+      const year = document.getElementById('year');
+      const tabs = Array.from(document.querySelectorAll('.tab'));
+      const gallery = document.getElementById('gallery');
+      if (year) year.textContent = new Date().getFullYear();
+
+      const map = {
+        kitchen:  'img/A_high-resolution_digital_photograph_showcases_a_s.png',
+        bathroom: 'img/ChatGPT Image Oct 31, 2025, 10_42_43 PM.png',
+        flooring: 'img/A_high-resolution_photograph_showcases_an_open-con.png',
+        painting: 'img/ChatGPT Image Nov 1, 2025, 12_59_48 AM.png',
+        handyman: 'img/A_photograph_captures_an_interior_room_during_dayt.png',
+        default:  'img/background wallpaper.png'
+      };
+
+      const GALLERY = {
+        kitchen:  ['img/A_high-resolution_digital_photograph_showcases_a_s.png'],
+        bathroom: ['img/ChatGPT Image Oct 31, 2025, 10_42_43 PM.png'],
+        flooring: ['img/A_high-resolution_photograph_showcases_an_open-con.png'],
+        painting: ['img/ChatGPT Image Nov 1, 2025, 12_59_48 AM.png'],
+        handyman: ['img/A_photograph_captures_an_interior_room_during_dayt.png']
+      };
+
+      function setBg(theme){ hero.style.backgroundImage = `url(${map[theme] || map.default})`; }
+      function renderGallery(theme){
+        const imgs = GALLERY[theme] || [];
+        gallery.innerHTML = '';
+        imgs.forEach((src,i)=>{
+          const el=document.createElement('img');
+          el.src = src + '?v=paintupdate2';
+          el.alt = `${theme} image ${i+1}`;
+          gallery.appendChild(el);
+        });
+      }
+
+      function select(theme, btn){
+        tabs.forEach(b=>b.setAttribute('aria-selected','false'));
+        if (btn) btn.setAttribute('aria-selected','true');
+        setBg(theme);
+        renderGallery(theme);
+      }
+
+      tabs.forEach(btn=>btn.addEventListener('click',()=>select(btn.dataset.theme,btn)));
+      setBg('kitchen');
+      renderGallery('kitchen');
+    })();
+  </script>
+</body>
+</html>
